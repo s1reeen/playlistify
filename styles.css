@@ -43,7 +43,10 @@ body {
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 34px;
+  text-decoration: none;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  letter-spacing: 2px;
   font-weight: bold;
   margin-bottom: var(--spacing-lg);
   color: var(--text-primary);
@@ -649,8 +652,7 @@ img.loaded {
   font-size: 12px;
 }
 
-/* Исправляем трек-лист в плейлисте
-.track-item {
+Исправляем трек-лист в плейлисте .track-item {
   display: flex;
   align-items: center;
   padding: var(--spacing-sm);
@@ -694,13 +696,18 @@ img.loaded {
   text-overflow: ellipsis;
 }
 
+.track-cove-container {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
 .track-info .artist {
   color: var(--text-secondary);
   font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-} */
+}
 
 .duration {
   color: var(--text-secondary);

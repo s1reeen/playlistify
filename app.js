@@ -237,7 +237,7 @@ function createTrackCard(track, draggable = true) {
   }
 
   card.innerHTML = `
-        <div class="track-cover-container">
+        <div class="track-cove-container">
             ${coverHTML}
         </div>
         <div class="track-info">

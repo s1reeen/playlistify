@@ -80,15 +80,6 @@ export const libraryTracks = [
     cover: "foo_fighters.jpg",
     tags: ["for-you"],
   },
-
-  {
-    id: "t12",
-    artist: "Rob Dougan",
-    title: "Furious Angels",
-    file: "furious_angels.mp3",
-    cover: "rob_dougan.jpg",
-    tags: ["for-you"],
-  },
 ];
 
 export const playlists = [
