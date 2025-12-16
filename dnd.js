@@ -79,14 +79,11 @@ function handleDrop(e) {
   const dropData = getDropData(dropTarget, e);
 
   if (dropData.type === "playlist-add") {
-    // Add track from library to playlist
     handleAddToPlaylist(dropData.playlistId);
   } else if (dropData.type === "playlist-reorder") {
-    // Reorder within playlist
     handlePlaylistReorder(dropData.playlistId, dropData.index);
   }
 
-  // Double click to play
   if (e.detail === 2 && dragData.trackId) {
     const context =
       dragData.sourceType === "library"
@@ -102,7 +99,6 @@ function getDropTarget(element) {
 
 function getDropData(dropTarget, event) {
   if (dropTarget.classList.contains("track-list")) {
-    // Dropping into playlist track list
     const playlistId = document
       .querySelector("#playlist-title")
       .parentElement.closest("[data-playlist-id]")
@@ -119,7 +115,6 @@ function getDropData(dropTarget, event) {
     dropTarget.classList.contains("playlist-shortcut") ||
     dropTarget.hasAttribute("data-playlist-id")
   ) {
-    // Dropping onto playlist shortcut
     const playlistId = dropTarget.getAttribute("data-playlist-id");
     return { type: "playlist-add", playlistId };
   }
@@ -139,7 +134,6 @@ function getDropIndex(trackElements, clientY) {
 
 function handleAddToPlaylist(playlistId) {
   if (dragData.sourceType === "library") {
-    // Using array.push via addToPlaylist function
     addToPlaylist(dragData.trackId, playlistId);
   }
 }
@@ -152,13 +146,11 @@ function handlePlaylistReorder(playlistId, dropIndex) {
     const fromIndex = parseInt(dragData.index);
     let toIndex = dropIndex;
 
-    // Adjust target index if dragging forward
     if (fromIndex < toIndex) {
       toIndex--;
     }
 
     if (fromIndex !== toIndex) {
-      // Using array.splice via moveItem function
       moveItem(playlistId, fromIndex, toIndex);
     }
   }

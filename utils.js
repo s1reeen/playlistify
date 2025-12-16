@@ -7,7 +7,6 @@ export function $$(selector, context = document) {
   return Array.from(context.querySelectorAll(selector));
 }
 
-// Time formatting
 export function formatTime(seconds) {
   if (!seconds || isNaN(seconds)) return "0:00";
 
@@ -16,19 +15,16 @@ export function formatTime(seconds) {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
-// Lazy loading for images
 export function lazyLoadImage(img) {
   img.addEventListener("load", () => {
     img.classList.add("loaded");
   });
 
-  // Fallback for already loaded images
   if (img.complete) {
     img.classList.add("loaded");
   }
 }
 
-// Debounce function for performance
 export function debounce(func, wait) {
   let timeout;
   return function executedFunction(...args) {

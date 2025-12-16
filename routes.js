@@ -2,7 +2,7 @@ import { showHomeView, showPlaylistView } from "./app.js";
 
 export function initializeRouting() {
   window.addEventListener("hashchange", handleHashChange);
-  handleHashChange(); // Initial route
+  handleHashChange();
 }
 
 function handleHashChange() {
@@ -14,19 +14,17 @@ function handleHashChange() {
     const playlistId = hash.split("/")[2];
     showPlaylistView(playlistId);
   } else {
-    showHomeView(); // Default to home
+    showHomeView();
   }
 
   updateActiveNavLinks();
 }
 
 function updateActiveNavLinks() {
-  // Remove active class from all nav links
   document.querySelectorAll(".nav-link").forEach((link) => {
     link.classList.remove("active");
   });
 
-  // Add active class to current route
   const hash = window.location.hash.slice(1) || "/";
   const activeLink = document.querySelector(`.nav-link[href="#${hash}"]`);
   if (activeLink) {

@@ -35,13 +35,11 @@ export function initializePlayer() {
 }
 
 function setupEventListeners() {
-  // Audio events
   audio.addEventListener("loadedmetadata", updateDuration);
   audio.addEventListener("timeupdate", updateProgress);
   audio.addEventListener("ended", handleTrackEnd);
   audio.addEventListener("error", handleAudioError);
 
-  // Control buttons
   elements.playBtn.addEventListener("click", togglePlay);
   elements.prevBtn.addEventListener("click", playPrevious);
   elements.nextBtn.addEventListener("click", playNext);
@@ -49,30 +47,22 @@ function setupEventListeners() {
   elements.repeatBtn.addEventListener("click", toggleRepeat);
   elements.muteBtn.addEventListener("click", toggleMute);
 
-  // Progress bar
   elements.progressBar.addEventListener("click", seek);
-
-  // Volume control
   elements.volumeBar.addEventListener("click", setVolume);
 }
 
-/**
- * Создаёт плейсхолдер-обложку, если у трека нет cover
- */
 function createCoverPlaceholder(track) {
   const canvas = document.createElement("canvas");
   canvas.width = 200;
   canvas.height = 200;
   const ctx = canvas.getContext("2d");
 
-  // фон
   const gradient = ctx.createLinearGradient(0, 0, 200, 200);
   gradient.addColorStop(0, "#1db954");
   gradient.addColorStop(1, "#191414");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 200, 200);
 
-  // текст
   ctx.fillStyle = "white";
   ctx.font = "bold 20px Arial";
   ctx.textAlign = "center";
@@ -91,9 +81,6 @@ function createCoverPlaceholder(track) {
   elements.currentCover.alt = "Track placeholder";
 }
 
-/**
- * Обновляет отображение плеера (текст, обложка)
- */
 function updatePlayerDisplay() {
   if (currentTrackIndex >= 0 && currentQueue[currentTrackIndex]) {
     const track = currentQueue[currentTrackIndex];
@@ -106,14 +93,12 @@ function updatePlayerDisplay() {
       elements.currentCover.style.display = "block";
       elements.currentCover.alt = `${track.title} cover`;
 
-      // предзагрузка для плавного появления
       const img = new Image();
       img.src = coverPath;
       img.onload = () => {
         elements.currentCover.classList.add("loaded");
       };
     } else {
-      // если обложки нет — рисуем плейсхолдер
       createCoverPlaceholder(track);
     }
   } else {
@@ -123,9 +108,6 @@ function updatePlayerDisplay() {
   }
 }
 
-/**
- * Воспроизведение трека из библиотеки или плейлиста
- */
 export function playTrack(trackId, context = "library") {
   console.log(`Playing track ${trackId} from context: ${context}`);
 
@@ -145,7 +127,6 @@ export function playTrack(trackId, context = "library") {
   }
 
   if (!track && context !== "library") {
-    // Fallback в библиотеку
     track = libraryTracks.find((t) => t.id === trackId);
     queue = [...libraryTracks];
   }
@@ -154,15 +135,12 @@ export function playTrack(trackId, context = "library") {
     currentTrackIndex = queue.findIndex((t) => t.id === trackId);
     currentQueue = queue;
 
-    // путь к аудио
     const audioPath = `/audio/${track.file}`;
     console.log(`Setting audio source to: ${audioPath}`);
     audio.src = audioPath;
 
-    // сразу обновляем UI (обложку тоже)
     updatePlayerDisplay();
 
-    // пробуем играть
     audio
       .play()
       .then(() => {
@@ -173,7 +151,6 @@ export function playTrack(trackId, context = "library") {
       })
       .catch((error) => {
         console.error("Play failed:", error);
-        // пробуем без слеша
         const alternativePath = `audio/${track.file}`;
         console.log(`Trying alternative path: ${alternativePath}`);
         audio.src = alternativePath;
@@ -210,7 +187,6 @@ function pause() {
 
 function togglePlay() {
   if (!audio.src) {
-    // если ничего не выбрано — запускаем первый трек
     if (libraryTracks.length > 0) {
       playTrack(libraryTracks[0].id, "library");
     }
@@ -261,7 +237,6 @@ function toggleShuffle() {
   elements.shuffleBtn.style.color = isShuffled ? "#1db954" : "";
 
   if (isShuffled && currentQueue.length > 0) {
-    // перемешиваем
     const shuffledQueue = [...currentQueue];
     for (let i = shuffledQueue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -271,7 +246,6 @@ function toggleShuffle() {
       ];
     }
 
-    // текущий трек делаем первым
     const currentTrack = currentQueue[currentTrackIndex];
     const idx = shuffledQueue.findIndex((t) => t.id === currentTrack.id);
     if (idx > 0) {
@@ -284,7 +258,6 @@ function toggleShuffle() {
     currentQueue = shuffledQueue;
     currentTrackIndex = 0;
   } else if (!isShuffled) {
-    // вернуть порядок
     const currentTrack = currentQueue[currentTrackIndex];
     const context = getCurrentPlaylistId()
       ? `playlist-${getCurrentPlaylistId()}`
@@ -360,7 +333,6 @@ function handleAudioError(e) {
   console.error("Audio error details:", audio.error);
   console.error("Current src:", audio.src);
 
-  // пробуем другой путь
   if (audio.src.startsWith("/audio/")) {
     const alternativePath = audio.src.replace("/audio/", "audio/");
     console.log("Trying alternative path:", alternativePath);
@@ -371,7 +343,6 @@ function handleAudioError(e) {
   }
 }
 
-// Public API
 export function getCurrentTrack() {
   return currentTrackIndex >= 0 ? currentQueue[currentTrackIndex] : null;
 }
